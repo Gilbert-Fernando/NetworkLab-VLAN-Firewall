@@ -1,0 +1,13 @@
+[Unit]
+Description=NetworkLab VLAN and Firewall Setup
+After=network-online.target openvswitch-switch.service nftables.service
+Wants=network-online.target
+Requires=openvswitch-switch.service
+
+[Service]
+Type=oneshot
+ExecStart=/bin/bash /home/student/networklab/setup.sh
+RemainAfterExit=yes
+
+[Install]
+WantedBy=multi-user.target

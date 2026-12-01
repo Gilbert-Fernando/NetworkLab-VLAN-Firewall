@@ -1,0 +1,23 @@
+table inet networklab {
+    chain forward {
+        type filter hook forward priority 0; policy accept;
+
+        # Allow responses to established connections
+        ct state established,related counter accept
+
+        # Allow Admin to initiate connections
+        iifname "vlan10" oifname "vlan20" counter accept
+        iifname "vlan10" oifname "vlan30" counter accept
+
+        # Block Employees from other departments
+        iifname "vlan20" oifname "vlan10" counter log prefix "BLOCK_EMP_ADMIN: " drop
+        iifname "vlan20" oifname "vlan30" counter log prefix "BLOCK_EMP_GUEST: " drop
+
+        # Block Guests from internal departments
+        iifname "vlan30" oifname "vlan10" counter log prefix "BLOCK_GUEST_ADMIN: " drop
+        iifname "vlan30" oifname "vlan20" counter log prefix "BLOCK_GUEST_EMP: " drop
+
+        # Block other unauthorized forwarding from lab VLANs
+        iifname { "vlan10", "vlan20", "vlan30" } counter drop
+    }
+}

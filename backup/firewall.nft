@@ -1,0 +1,13 @@
+table inet networklab {
+	chain forward {
+		type filter hook forward priority filter; policy accept;
+		ct state established,related counter packets 71 bytes 5964 accept
+		iifname "vlan10" oifname "vlan20" counter packets 3 bytes 252 accept
+		iifname "vlan10" oifname "vlan30" counter packets 2 bytes 168 accept
+		iifname "vlan20" oifname "vlan10" counter packets 14 bytes 1176 log prefix "BLOCK_EMP_ADMIN: " drop
+		iifname "vlan20" oifname "vlan30" counter packets 4 bytes 336 log prefix "BLOCK_EMP_GUEST: " drop
+		iifname "vlan30" oifname "vlan10" counter packets 28 bytes 2352 log prefix "BLOCK_GUEST_ADMIN: " drop
+		iifname "vlan30" oifname "vlan20" counter packets 14 bytes 1176 log prefix "BLOCK_GUEST_EMP: " drop
+		iifname { "vlan10", "vlan20", "vlan30" } counter packets 0 bytes 0 drop
+	}
+}
