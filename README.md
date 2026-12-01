@@ -104,3 +104,24 @@ Remove the virtual network:
 
 Developed as a final project for a Computer
 Networks course.
+
+
+## Network Topology
+
+```mermaid
+flowchart TD
+    R["Linux Router + nftables Firewall"]
+    S["Open vSwitch - br0"]
+    M["Python Monitoring Dashboard"]
+
+    R --- S
+    R -. Firewall Counters .-> M
+
+    S --- V10["VLAN 10 - Admin"]
+    S --- V20["VLAN 20 - Employees"]
+    S --- V30["VLAN 30 - Guests"]
+
+    V10 --- A["192.168.10.10"]
+    V20 --- E["192.168.20.10"]
+    V30 --- G["192.168.30.10"]
+```
